@@ -1,24 +1,52 @@
 {
   "services": [
     {
-      "number":"01","category":"BPO","title":"Chat Support",
-      "description":"Human-led customer conversations for enquiries, assistance, follow-ups and day-to-day support.","icon":"◉","style":"gold"
+      "number": "01",
+      "category": "BPO",
+      "title": "Chat Support",
+      "description": "Human-led customer conversations for enquiries, assistance, follow-ups and day-to-day support.",
+      "icon": "◉",
+      "style": "gold"
     },
     {
-      "number":"02","category":"BPO","title":"Voice Support",
-      "description":"Professional voice support for customer care, enquiries, sales assistance and escalation handling.","icon":"☎","style":"gold"
+      "number": "02",
+      "category": "BPO",
+      "title": "Voice Support",
+      "description": "Professional voice support for customer care, enquiries, sales assistance and escalation handling.",
+      "icon": "☎",
+      "style": "gold"
     },
     {
-      "number":"03","category":"DIGITAL","title":"Website Design & Development",
-      "description":"Premium, responsive websites built around your brand, business goals and customer journey.","icon":"▣","style":"gold"
+      "number": "03",
+      "category": "DIGITAL",
+      "title": "Website Design & Development",
+      "description": "Premium, responsive websites built around your brand, business goals and customer journey.",
+      "icon": "▣",
+      "style": "gold"
     },
     {
-      "number":"04","category":"WEBSITE","title":"Website Maintenance",
-      "description":"Ongoing updates, fixes, content changes, performance checks and technical support to keep your website running smoothly.","icon":"↻","style":"gold"
+      "number": "04",
+      "category": "WEBSITE",
+      "title": "Website Maintenance",
+      "description": "Ongoing updates, fixes, content changes, performance checks and technical support to keep your website running smoothly.",
+      "icon": "↻",
+      "style": "gold"
     },
     {
-      "number":"05","category":"AUTOMATION","title":"Business Automation",
-      "description":"Practical automations that connect repetitive tasks, follow-ups and workflows so your team can focus on higher-value work.","icon":"⚙","style":"gold"
+      "number": "05",
+      "category": "AUTOMATION",
+      "title": "Business Automation",
+      "description": "Practical automations that connect repetitive tasks, follow-ups and workflows so your team can focus on higher-value work.",
+      "icon": "⚙",
+      "style": "gold"
+    },
+    {
+      "number": "06",
+      "category": "DIGITAL",
+      "title": "Digital Marketing",
+      "description": "Flexible digital marketing support, including content-only and complete social media management, SEO and campaign services scoped to business goals.",
+      "icon": "↗",
+      "style": "gold"
     }
   ]
 }
