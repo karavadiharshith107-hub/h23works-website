@@ -40,3 +40,86 @@ if(document.querySelector('.home-hero') && !matchMedia('(prefers-reduced-motion:
   targets.forEach(el=>observer.observe(el));
  }
 }
+
+
+// H23 Works: Keep navigation highlighting in sync with page sections.
+const navElement = document.querySelector('#nav');const navLinks = navElement
+? Array.from(navElement.querySelectorAll('a[href^="#"]'))  : [];
+const sections = navLinks
+  .map(link => document.querySelector(link.getAttribute('href')))
+  .filter(section => section && section.matches('main section[id]'));
+
+if (navLinks.length && sections.length) {
+  let ticking = false;
+  let clickLockUntil = 0;
+
+  const setActive = (id) => {
+    navLinks.forEach(link => {
+      const active = link.hash === `#${id}`;
+      link.classList.toggle('active', active);
+
+      if (active) {
+        link.setAttribute('aria-current', 'location');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  };
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      const target = document.querySelector(link.getAttribute('href'));
+      if (!target) return;
+
+      setActive(target.id);
+      clickLockUntil = Date.now() + 700;
+    });
+  });
+
+  const updateActiveFromScroll = () => {
+    ticking = false;
+
+    if (Date.now() < clickLockUntil) return;
+
+    const header = document.querySelector('.topbar');
+    const activationY =
+      (header?.getBoundingClientRect().height || 78) + 24;
+
+    let current = sections[0];
+
+    sections.forEach(section => {
+      if (section.getBoundingClientRect().top <= activationY) {
+        current = section;
+      }
+    });
+
+    if (
+      window.innerHeight + window.scrollY >=
+      document.documentElement.scrollHeight - 2
+    ) {
+      current = sections[sections.length - 1];
+    }
+
+    setActive(current.id);
+  };
+
+  const requestUpdate = () => {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(updateActiveFromScroll);
+    }
+  };
+
+  window.addEventListener('scroll', requestUpdate, { passive: true });
+  window.addEventListener('resize', requestUpdate);
+  window.addEventListener('load', requestUpdate);
+
+  window.addEventListener('hashchange', () => {
+    const target = document.querySelector(location.hash);
+    if (target && target.matches('main section[id]')) {
+      setActive(target.id);
+    }
+  });
+
+  requestUpdate();
+}
