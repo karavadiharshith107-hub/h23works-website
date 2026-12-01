@@ -1,9 +1,27 @@
-
+<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://h23works.com/</loc>
   </url>
   <url>
     <loc>https://h23works.com/privacy</loc>
+  </url>
+  <url>
+    <loc>https://h23works.com/terms</loc>
+  </url>
+  <url>
+    <loc>https://h23works.com/chat-support/</loc>
+  </url>
+  <url>
+    <loc>https://h23works.com/voice-support/</loc>
+  </url>
+  <url>
+    <loc>https://h23works.com/website-development/</loc>
+  </url>
+  <url>
+    <loc>https://h23works.com/business-automation/</loc>
+  </url>
+  <url>
+    <loc>https://h23works.com/digital-marketing/</loc>
   </url>
 </urlset>
