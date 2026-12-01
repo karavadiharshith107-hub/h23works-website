@@ -1,6 +1,6 @@
 const menuToggle=document.querySelector('.menu-toggle');const nav=document.querySelector('#nav');
 if(menuToggle&&nav){menuToggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(open));});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menuToggle.setAttribute('aria-expanded','false')}));}
-document.querySelector('#year').textContent=new Date().getFullYear();
+const yearElement=document.querySelector('#year');if(yearElement)yearElement.textContent=new Date().getFullYear();
 // Custom cursor + broad pointer highlight. Native pointer remains available for touch devices.
 if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
  document.body.classList.add('custom-pointer');
