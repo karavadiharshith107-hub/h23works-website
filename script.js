@@ -12,8 +12,20 @@ if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: r
  document.addEventListener('pointermove',e=>{pointerX=e.clientX;pointerY=e.clientY;if(!framePending){framePending=true;requestAnimationFrame(()=>{const transform='translate3d('+pointerX+'px,'+pointerY+'px,0) translate(-50%,-50%)';cursor.style.transform=transform;if(glow)glow.style.transform=transform;framePending=false;});}});
  document.querySelectorAll('a,button,summary,select,input,textarea,.service-card,.project-card').forEach(el=>{el.addEventListener('mouseenter',()=>cursor.classList.add('is-hover'));el.addEventListener('mouseleave',()=>cursor.classList.remove('is-hover'))});
 }
+// GA4 contact-intent events. Never include form values or personal information.
+function trackContactIntent(eventName){
+ if(location.hostname!=='h23works.com')return;
+ try{if(typeof window.gtag==='function')window.gtag('event',eventName);}catch(_){/* Analytics must not interrupt enquiries. */}
+}
+document.addEventListener('click',event=>{
+ const link=event.target instanceof Element?event.target.closest('a[href]'):null;
+ if(!link)return;
+ let url;try{url=new URL(link.href,location.href);}catch(_){return;}
+ if(url.protocol==='https:'&&['wa.me','api.whatsapp.com'].includes(url.hostname))trackContactIntent('whatsapp_click');
+ else if(url.protocol==='mailto:'&&url.pathname.toLowerCase()==='h23workss@gmail.com'||url.protocol==='https:'&&url.hostname==='mail.google.com'&&url.searchParams.get('to')?.toLowerCase()==='h23workss@gmail.com')trackContactIntent('email_click');
+});
 const form=document.querySelector('#contactForm');
-if(form){form.addEventListener('submit',async e=>{e.preventDefault();const status=document.querySelector('#formStatus');const data=new FormData(form);const payload=new URLSearchParams();for(const key of ['name','company','email','service','message'])payload.append(key,data.get(key)||'');status.textContent='Sending your enquiry…';
+if(form){form.addEventListener('submit',async e=>{e.preventDefault();trackContactIntent('contact_form_submit');const status=document.querySelector('#formStatus');const data=new FormData(form);const payload=new URLSearchParams();for(const key of ['name','company','email','service','message'])payload.append(key,data.get(key)||'');status.textContent='Sending your enquiry…';
 /* Preview mode: connect to the existing H23 Apps Script endpoint when available. */
 const endpoint='https://script.google.com/macros/s/AKfycbwg5pZKvs32_PbmMFATSSln6OVFZb0rR5A8kDtYmkFU2Z65ArLKhMtwAhBxxEyNct4M2A/exec';
 try{await fetch(endpoint,{method:'POST',body:payload,mode:'no-cors'});status.textContent='Your enquiry has been submitted. If you do not receive a response, please email h23workss@gmail.com.';form.reset();}
