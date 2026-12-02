@@ -14,7 +14,7 @@ if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: r
 }
 // GA4 contact-intent events. Never include form values or personal information.
 function trackContactIntent(eventName){
- if(location.hostname!=='h23works.com')return;
+ if(location.hostname!=='h23works.com'||!window.h23Analytics?.isGranted())return;
  try{if(typeof window.gtag==='function')window.gtag('event',eventName);}catch(_){/* Analytics must not interrupt enquiries. */}
 }
 document.addEventListener('click',event=>{
@@ -28,7 +28,7 @@ const form=document.querySelector('#contactForm');
 if(form){form.addEventListener('submit',async e=>{e.preventDefault();trackContactIntent('contact_form_submit');const status=document.querySelector('#formStatus');const data=new FormData(form);const payload=new URLSearchParams();for(const key of ['name','company','email','service','message'])payload.append(key,data.get(key)||'');status.textContent='Sending your enquiry…';
 /* Preview mode: connect to the existing H23 Apps Script endpoint when available. */
 const endpoint='https://script.google.com/macros/s/AKfycbwg5pZKvs32_PbmMFATSSln6OVFZb0rR5A8kDtYmkFU2Z65ArLKhMtwAhBxxEyNct4M2A/exec';
-try{await fetch(endpoint,{method:'POST',body:payload,mode:'no-cors'});status.textContent='Your enquiry has been submitted. If you do not receive a response, please email h23workss@gmail.com.';form.reset();}
+try{const context=await window.h23Analytics?.leadContext();if(context){for(const [key,value] of Object.entries(context))payload.set(key,value);}await fetch(endpoint,{method:'POST',body:payload,mode:'no-cors'});status.textContent='Your enquiry was sent for processing. Delivery cannot be confirmed on this page. If you do not receive a response, please email h23workss@gmail.com.';form.reset();}
 catch(err){const body=`H23 Website Enquiry\\n\\nName: ${data.get('name')}\\nCompany: ${data.get('company')||'Not provided'}\\nEmail: ${data.get('email')}\\nService: ${data.get('service')}\\n\\nMessage:\\n${data.get('message')}`;status.textContent='Could not submit automatically. Opening a Gmail draft…';const gmail=`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent('h23workss@gmail.com')}&su=${encodeURIComponent('H23 Website Enquiry - '+data.get('service'))}&body=${encodeURIComponent(body)}`;window.open(gmail,'_blank','noopener,noreferrer');}
 });}
 
