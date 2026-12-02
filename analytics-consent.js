@@ -6,9 +6,13 @@ let choice=null, loaded=false, panel;
 try{const stored=localStorage.getItem(KEY);if(stored==='granted'||stored==='denied')choice=stored;}catch(_){}
 function isGranted(){return production&&choice==='granted';}
 function start(){
- if(!isGranted()||loaded)return;
- loaded=true;
+ if(!isGranted())return;
  window['ga-disable-'+ID]=false;
+ if(loaded){
+  window.gtag('consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+  return;
+ }
+ loaded=true;
  window.dataLayer=window.dataLayer||[];
  window.gtag=function(){window.dataLayer.push(arguments);};
  window.gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
@@ -27,15 +31,27 @@ function clearAnalyticsCookies(){
   }
  }
 }
-function choose(value){
- choice=value;try{localStorage.setItem(KEY,value);}catch(_){}
- if(value==='granted')start();
- else if(loaded){
+function applyChoice(value){
+ const previous=choice;
+ choice=value;
+ if(value==='granted'&&previous!=='granted')start();
+ else if(value!=='granted'){
   window['ga-disable-'+ID]=true;
+  if(loaded)window.gtag('consent','update',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
   clearAnalyticsCookies();
  }
- if(panel)panel.hidden=true;
+ if(panel)panel.hidden=choice!==null;
 }
+function choose(value){
+ try{localStorage.setItem(KEY,value);}catch(_){}
+ applyChoice(value);
+}
+window.addEventListener('storage',event=>{
+ if(event.key===KEY||event.key===null){
+  const value=event.newValue;
+  applyChoice(value==='granted'||value==='denied'?value:null);
+ }
+});
 function getField(field){
  return new Promise(resolve=>{
   let finished=false;
@@ -55,11 +71,11 @@ async function leadContext(){
  }catch(_){return null;}
 }
 window.h23Analytics={isGranted,leadContext};
-if(production&&choice==='granted')start();
+if(production){if(choice==='granted')start();else{window['ga-disable-'+ID]=true;clearAnalyticsCookies();}}
 if(!production)return;
 function mount(){
  const style=document.createElement('style');
- style.textContent='.h23-consent[hidden]{display:none!important}.h23-consent{position:fixed;z-index:10000;left:16px;right:16px;bottom:16px;max-width:680px;margin:auto;padding:18px;background:#0b1627;color:#f4f7fb;border:1px solid #526078;border-radius:14px;box-shadow:0 8px 32px #0008;font:inherit}.h23-consent p{margin:8px 0 14px;font-size:14px;line-height:1.5}.h23-consent a{color:#85c6ff;text-decoration:underline}.h23-consent-actions{display:flex;flex-wrap:wrap;gap:10px}.h23-consent button,.h23-analytics-settings{font:inherit;cursor:pointer;border:1px solid #8292a8;border-radius:8px;padding:9px 14px;background:#142338;color:#fff}.h23-consent button:focus-visible,.h23-analytics-settings:focus-visible{outline:3px solid #85c6ff;outline-offset:3px}.h23-analytics-settings{font-size:12px;margin:8px}.h23-consent strong{font-size:17px}';
+ style.textContent='.h23-consent[hidden]{display:none!important}.h23-consent{position:fixed;z-index:10000;left:16px;right:16px;bottom:16px;max-width:680px;max-height:calc(100vh - 32px);overflow:auto;margin:auto;padding:18px;background:#0b1627;color:#f4f7fb;border:1px solid #526078;border-radius:14px;box-shadow:0 8px 32px #0008;font:inherit}.h23-consent p{margin:8px 0 14px;font-size:14px;line-height:1.5}.h23-consent a{color:#85c6ff;text-decoration:underline}.h23-consent-actions{display:flex;flex-wrap:wrap;gap:10px}.h23-consent button,.h23-analytics-settings{font:inherit;cursor:pointer;border:1px solid #8292a8;border-radius:8px;padding:9px 14px;background:#142338;color:#fff}.h23-consent button:focus-visible,.h23-analytics-settings:focus-visible{outline:3px solid #85c6ff;outline-offset:3px}.h23-analytics-settings{font-size:12px;margin:8px}.h23-consent strong{font-size:17px}';
  document.head.appendChild(style);
  panel=document.createElement('section');panel.className='h23-consent';panel.setAttribute('aria-label','Analytics preferences');panel.hidden=choice!==null;
  panel.innerHTML='<strong>Optional website analytics</strong><p>Allow Google Analytics to help us understand website visits and enquiries? You can decline and still use every contact option. Read our <a href="/privacy.html">Privacy Policy</a>.</p><div class="h23-consent-actions"><button type="button" data-choice="granted">Allow analytics</button><button type="button" data-choice="denied">Decline analytics</button></div>';
