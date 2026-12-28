@@ -22,14 +22,14 @@ document.addEventListener('click',event=>{
  if(!link)return;
  let url;try{url=new URL(link.href,location.href);}catch(_){return;}
  if(url.protocol==='https:'&&['wa.me','api.whatsapp.com'].includes(url.hostname))trackContactIntent('whatsapp_click');
- else if(url.protocol==='mailto:'&&url.pathname.toLowerCase()==='h23workss@gmail.com'||url.protocol==='https:'&&url.hostname==='mail.google.com'&&url.searchParams.get('to')?.toLowerCase()==='h23workss@gmail.com')trackContactIntent('email_click');
+ else if(url.protocol==='mailto:'&&url.pathname.toLowerCase()==='hello@h23works.com'||url.protocol==='https:'&&url.hostname==='mail.google.com'&&url.searchParams.get('to')?.toLowerCase()==='hello@h23works.com')trackContactIntent('email_click');
 });
 const form=document.querySelector('#contactForm');
 if(form){form.addEventListener('submit',async e=>{e.preventDefault();trackContactIntent('contact_form_submit');const status=document.querySelector('#formStatus');const data=new FormData(form);const payload=new URLSearchParams();for(const key of ['name','company','email','service','message'])payload.append(key,data.get(key)||'');status.textContent='Sending your enquiry…';
 /* Preview mode: connect to the existing H23 Apps Script endpoint when available. */
 const endpoint='https://script.google.com/macros/s/AKfycbwg5pZKvs32_PbmMFATSSln6OVFZb0rR5A8kDtYmkFU2Z65ArLKhMtwAhBxxEyNct4M2A/exec';
-try{const context=await window.h23Analytics?.leadContext();if(context){for(const [key,value] of Object.entries(context))payload.set(key,value);}await fetch(endpoint,{method:'POST',body:payload,mode:'no-cors'});status.textContent='Your enquiry was sent for processing. Delivery cannot be confirmed on this page. If you do not receive a response, please email h23workss@gmail.com.';form.reset();}
-catch(err){const body=`H23 Website Enquiry\\n\\nName: ${data.get('name')}\\nCompany: ${data.get('company')||'Not provided'}\\nEmail: ${data.get('email')}\\nService: ${data.get('service')}\\n\\nMessage:\\n${data.get('message')}`;status.textContent='Could not submit automatically. Opening a Gmail draft…';const gmail=`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent('h23workss@gmail.com')}&su=${encodeURIComponent('H23 Website Enquiry - '+data.get('service'))}&body=${encodeURIComponent(body)}`;window.open(gmail,'_blank','noopener,noreferrer');}
+try{const context=await window.h23Analytics?.leadContext();if(context){for(const [key,value] of Object.entries(context))payload.set(key,value);}await fetch(endpoint,{method:'POST',body:payload,mode:'no-cors'});status.textContent='Your enquiry was sent for processing. Delivery cannot be confirmed on this page. If you do not receive a response, please email hello@h23works.com.';form.reset();}
+catch(err){const body=`H23 Website Enquiry\\n\\nName: ${data.get('name')}\\nCompany: ${data.get('company')||'Not provided'}\\nEmail: ${data.get('email')}\\nService: ${data.get('service')}\\n\\nMessage:\\n${data.get('message')}`;status.textContent='Could not submit automatically. Opening a Gmail draft…';const gmail=`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent('hello@h23works.com')}&su=${encodeURIComponent('H23 Website Enquiry - '+data.get('service'))}&body=${encodeURIComponent(body)}`;window.open(gmail,'_blank','noopener,noreferrer');}
 });}
 
 
