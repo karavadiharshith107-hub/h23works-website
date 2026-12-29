@@ -295,3 +295,8 @@
     will-change: auto !important;
   }
 }
+
+/* Preview: static ambient layers, retain scroll reveal and hero artwork. */
+.home-hero:before,.home-hero:after,.page-hero:after{animation:none;will-change:auto}
+.cursor-glow{display:none!important}
+.home-hero .hero-copy h1{white-space:normal;font-size:clamp(36px,5vw,76px);line-height:1.08}
